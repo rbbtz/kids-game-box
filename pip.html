@@ -29,6 +29,7 @@ canvas{display:block;width:100%;height:100%}
 <script>
 {
 const cv=document.getElementById('c'),x=cv.getContext('2d'),sc=document.getElementById('sc'),st=document.getElementById('start'),mu=document.getElementById('mute');
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 let W,H,G,dpr,t=0,score=0,on=false,sound=true,ac=null,last=0;
 const pip={y:0,vy:0,ground:true,wob:0,squish:0};
 let things=[],pops=[],flakes=[],speed=3.2,spawn=0;
@@ -83,5 +84,5 @@ requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }
 </script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let once=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{const h=document.getElementById('home');if(had&&!once&&h&&!h.hidden){once=true;location.reload()}})}</script>
 </body></html>
