@@ -1,0 +1,47 @@
+Animal sound credits
+
+Every clip was trimmed and its volume was adjusted. The cow and cat clips stay under their own share-alike licenses.
+
+Cow: MichaeltheFox8621, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg
+Pig: TheAcidRomance, CC0
+  http://www.freesound.org/people/TheAcidRomance/sounds/260640/
+Dog: Pierre Grandjean, CC0
+  http://www.freesound.org/people/Pierre%20Grandjean/sounds/203128/
+Cat: Jeanot, CC BY-SA 2.5
+  https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus.ogg
+Duck: Tony Phillips, CC BY 3.0
+  https://soundbible.com/1197-Mallard-Duck-2.html
+Sheep: earthcalling, public domain
+  https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg
+Horse: Hü, public domain
+  https://commons.wikimedia.org/wiki/File:Wiehern.ogg
+Chicken: US National Park Service, public domain
+  https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-ChickensMIMA.mp3
+Lion: Mike Koenig, CC BY 3.0
+  https://soundbible.com/1282-Lion-Roar.html
+Frog: snottyboy, CC BY 3.0
+  https://soundbible.com/1336-Frog-Croaking.html
+Monkey (chimpanzee): Mike Koenig, CC BY 3.0
+  https://soundbible.com/1188-Chimpanzee.html
+Elephant: தகவலுழவன், CC0
+  https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg
+Snake: US Fish and Wildlife Service, public domain
+  https://soundbible.com/237-Rattlesnake-Rattle.html
+Bee: US National Park Service, public domain
+  https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-BeeYOSE.mp3
+Owl: US National Park Service, public domain
+  https://soundbible.com/1010-Spotted-Owl-Call.html
+Bear: US Fish and Wildlife Service, via AntumDeluge, CC0
+  https://opengameart.org/content/bear-growls
+Wolf: US National Park Service, public domain
+  https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-WolfDENA.mp3
+Penguin: Bidone, via AntumDeluge, CC0
+  https://opengameart.org/content/penguin-sounds
+Mouse: made for this game with code, not a recording
+
+Licenses
+CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+CC BY-SA 2.5: https://creativecommons.org/licenses/by-sa/2.5/
+CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
