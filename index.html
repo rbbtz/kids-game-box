@@ -58,7 +58,7 @@ input{user-select:text;-webkit-user-select:text}
 /* stickers */
 #stk{background:#e9f7ff}
 #scene{flex:1;position:relative;overflow:hidden;border-radius:24px;touch-action:none}
-.st{position:absolute;font-size:clamp(44px,12vw,70px);line-height:1;touch-action:none;cursor:grab;transform:translate(-50%,-50%)}
+.st{position:absolute;font-size:calc(clamp(44px,12vw,70px)*var(--s,1));white-space:nowrap;line-height:1;touch-action:none;cursor:grab;transform:translate(-50%,-50%)}
 .tray{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;scroll-snap-type:x mandatory}
 .tray button{flex:none;font-size:36px;padding:4px 10px;scroll-snap-align:start}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
@@ -104,7 +104,7 @@ button{font-size:24px;min-height:62px;padding:10px 24px;border-radius:22px}
 .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}#tBig{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tile{font-size:26px;padding:26px 10px}.tile .e{font-size:88px}
 .ask{font-size:54px;margin:14px 0 18px}#aniC .choice>span:first-child{font-size:130px!important}.choice .an{font-size:30px}
-.tray button{font-size:54px;padding:8px 16px}.st{font-size:120px}
+.tray button{font-size:54px;padding:8px 16px}.st{font-size:calc(120px*var(--s,1))}
 #faceBox svg{width:min(80vw,56vh)}
 #memGrid{max-width:min(88vw,66vh);gap:14px}.mc{font-size:80px;border-radius:24px}
 .qq{font-size:46px;margin:24px 0}.qa{gap:18px}.qa button{font-size:32px;padding:20px 28px}
@@ -120,6 +120,7 @@ button{font-size:24px;min-height:62px;padding:10px 24px;border-radius:22px}
   <p id="tip" hidden><b>Grown-ups:</b> to put this on the Home Screen, tap Share in Safari, then Add to Home Screen.</p>
   <div class="sec"><h3>Little kids, ages 3 to 5</h3><div class="tiles" id="tLittle"></div></div>
   <div class="sec"><h3>Big kids, ages 7 to 10</h3><div class="tiles" id="tBig"></div></div>
+<details class="sec" style="font-size:14px;opacity:.8"><summary>Animal sound credits</summary>Cow: MichaeltheFox8621 (CC BY-SA 4.0); Pig: TheAcidRomance (CC0); Dog: Pierre Grandjean (CC0); Cat: Jeanot (CC BY-SA 2.5); Duck: Tony Phillips (CC BY 3.0); Sheep: earthcalling (public domain); Horse: Hü (public domain); Chicken: US National Park Service (public domain); Lion: Mike Koenig (CC BY 3.0); Frog: snottyboy (CC BY 3.0); Monkey (chimpanzee): Mike Koenig (CC BY 3.0); Elephant: தகவலுழவன் (CC0); Snake: US Fish and Wildlife Service (public domain); Bee: US National Park Service (public domain); Owl: US National Park Service (public domain); Bear: US Fish and Wildlife Service, via AntumDeluge (CC0); Wolf: US National Park Service (public domain); Penguin: Bidone, via AntumDeluge (CC0). Clips trimmed and volume adjusted. Links: github.com/rbbtz/kids-game-box, SOUND-CREDITS.txt</details>
 </section>
 
 <section class="scr" id="ani" hidden style="background:linear-gradient(#7fd3ff 0 55%,#6ccf5a 55%)">
@@ -228,21 +229,21 @@ const tile=([id,g])=>`<button class="tile ${g.c}" data-go="${id}"><span class="e
 $('tLittle').innerHTML=`<a class="tile c1" href="pip.html"><span class="e">🐧</span>Pip's snowy hop</a>`+Object.entries(games).filter(x=>x[1].k==='little').map(tile).join('');
 $('tBig').innerHTML=Object.entries(games).filter(x=>x[1].k==='big').map(tile).join('');
 let cur='home';
-if(/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1&&!navigator.standalone)$('tip').hidden=false;
 $('snd').onclick=()=>{yay();say('The sound is on!')};
+if(/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1&&!navigator.standalone)$('tip').hidden=false;
 function go(id){hush();stopBub();document.querySelectorAll('.scr').forEach(s=>s.hidden=s.id!==id);cur=id;(starts[id]||(()=>{}))()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);if(e.target.closest('[data-home]'))go('home')});
 
 /* 0 animal friends */
-const AN=[['🐮','cow','moo moo!'],['🐷','pig','oink oink!'],['🐶','dog','woof woof!'],['🐱','cat','meow!'],['🦆','duck','quack quack!'],['🐑','sheep','baa baa!'],['🐴','horse','neigh!'],['🐔','chicken','cluck cluck!'],['🦁','lion','roar!'],['🐸','frog','ribbit ribbit!'],['🐵','monkey','ooh ooh ah ah!'],['🐘','elephant','toot toot!'],['🐍','snake','hiss!'],['🐝','bee','buzz buzz!'],['🦉','owl','hoo hoo!'],['🐭','mouse','squeak squeak!'],['🐻','bear','grrr!'],['🐺','wolf','ah-woooo!'],['🐢','turtle','... turtles are very quiet!'],['🐧','penguin','honk honk!']];
+const AN=[['🐮','cow','moo moo!'],['🐷','pig','oink oink!'],['🐶','dog','woof woof!'],['🐱','cat','meow!'],['🦆','duck','quack quack!'],['🐑','sheep','baa baa!'],['🐴','horse','neigh!'],['🐔','chicken','cluck cluck!'],['🦁','lion','roar!'],['🐸','frog','ribbit ribbit!'],['🐵','monkey','ooh ooh ah ah!'],['🐘','elephant','toot toot!'],['🐍','snake','hiss!'],['🐝','bee','buzz buzz!'],['🦉','owl','hoo hoo!'],['🐭','mouse','squeak squeak!'],['🐻','bear','grrr!'],['🐺','wolf','ah-woooo!'],['🐢','turtle',''],['🐧','penguin','honk honk!']];
 let aT=null,aO=[],aS=0,aBusy=false,aM='game',aN=store.get('aniN',3);
 const aCard=(a,i)=>`<button class="choice" data-i="${i}" aria-label="${a[1]}" style="flex-direction:column;display:flex;align-items:center;justify-content:center"><span style="font-size:clamp(50px,14vw,96px);line-height:1">${a[0]}</span><span class="an">${a[1]}</span></button>`;
-function aniMode(m){gen++;aM=m;$('aG').setAttribute('aria-pressed',m==='game');$('aE').setAttribute('aria-pressed',m==='explore');$('aLv').hidden=m!=='game';$('aniSay').hidden=m!=='game';[...$('aLv').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===aN));m==='game'?aniRound():aniExp()}
+function aniMode(m){hush();aM=m;$('aG').setAttribute('aria-pressed',m==='game');$('aE').setAttribute('aria-pressed',m==='explore');$('aLv').hidden=m!=='game';$('aniSay').hidden=m!=='game';[...$('aLv').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===aN));m==='game'?aniRound():aniExp()}
 function aniRound(){aBusy=false;const pool=shuf(AN.filter(a=>a!==aT));aT=pool[0];aO=shuf(pool.slice(0,aN));const c=$('aniC');c.style.gridTemplateColumns=aN===3?'repeat(3,minmax(0,1fr))':'';c.style.overflowY='';c.innerHTML=aO.map(aCard).join('');$('aniQ').textContent=`Where is the ${aT[1]}?`;say(`Where is the ${aT[1]}?`)}
 function aniExp(){aO=AN;const c=$('aniC');c.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';c.style.overflowY='auto';c.innerHTML=AN.map(aCard).join('');$('aniQ').textContent='Tap an animal!'}
-$('aniC').onclick=e=>{const b=e.target.closest('.choice');if(!b)return;const a=aO[b.dataset.i];if(aM==='explore'){b.classList.remove('ok');void b.offsetWidth;b.classList.add('ok');say('says:'+a[1]);return}if(aBusy)return;
- if(a===aT){aBusy=true;b.classList.add('ok');aS++;$('aniS').textContent='⭐ '+aS;yay();confetti();say('found:'+a[1],()=>{const g=gen;setTimeout(()=>g===gen&&aniRound(),500)})}else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');nope();say('no:'+a[1])}};
-$('aG').onclick=()=>aniMode('game');$('aE').onclick=()=>aniMode('explore');$('aniSay').onclick=()=>aT&&say(`Where is the ${aT[1]}?`);
+$('aniC').onclick=e=>{const b=e.target.closest('.choice');if(!b)return;const a=aO[b.dataset.i];if(aM==='explore'){b.classList.remove('ok');void b.offsetWidth;b.classList.add('ok');hush();say('says:'+a[1]);return}if(aBusy)return;
+ if(a===aT){aBusy=true;b.classList.add('ok');aS++;$('aniS').textContent='⭐ '+aS;yay();confetti();say('found:'+a[1],()=>{const g=gen;setTimeout(()=>g===gen&&aniRound(),500)})}else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');nope();hush();say('no:'+a[1])}};
+$('aG').onclick=()=>aniMode('game');$('aE').onclick=()=>aniMode('explore');$('aniSay').onclick=()=>{if(aBusy||!aT)return;hush();say(`Where is the ${aT[1]}?`)};
 $('aLv').onclick=e=>{const b=e.target.closest('button');if(!b)return;aN=+b.dataset.n;store.set('aniN',aN);aniMode('game')};
 /* 1 bubble pop */
 let bubN=0,bubTimer=null;const bubCols=['#ff7aa2','#7fd3ff','#8ee68e','#ffd84d','#c4a1ff','#ffa94d'];
@@ -262,11 +263,27 @@ $('shpSay').onclick=()=>say(`Can you find ${shpTxt(shpT)}?`);
 /* 3 stickers */
 const SCN={farm:{bg:'linear-gradient(#8fd8ff 0 50%,#6ccf5a 50%)',s:['🐄','🐖','🐑','🐓','🐴','🐕','🦆','🚜','🌳','🌻','🏠','☀️','🐈','🐇']},sea:{bg:'linear-gradient(#5ec8ff,#1b6fd1 75%,#f3d58a 75%)',s:['🐠','🐟','🐡','🐙','🦀','🐳','🐬','🦈','🐢','🦑','🪸','🐚','⛵','🧜']},sky:{bg:'radial-gradient(circle at 80% 20%,#3b3f99,#0b0d33 70%)',s:['🚀','🪐','🌙','⭐','👽','🛸','☄️','🌍','👩‍🚀','🛰️','🌟','🌞']}};
 let scn='farm';
-function setScene(k){scn=k;$('scene').style.background=SCN[k].bg;$('scene').innerHTML='';$('tray').innerHTML=SCN[k].s.map(s=>`<button data-s="${s}">${s}</button>`).join('');}
-function addSticker(s,x,y){const el=document.createElement('div');el.className='st';el.textContent=s;const sr=$('scene').getBoundingClientRect();el.style.left=x/sr.width*100+'%';el.style.top=y/sr.height*100+'%';$('scene').appendChild(el);dragify(el);return el}
-function dragify(el){el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);$('scene').appendChild(el);const sr=$('scene').getBoundingClientRect();const mv=ev=>{el.style.left=Math.max(0,Math.min(sr.width,ev.clientX-sr.left))/sr.width*100+'%';el.style.top=Math.max(0,Math.min(sr.height,ev.clientY-sr.top))/sr.height*100+'%'};el.onpointermove=mv;el.onpointerup=el.onpointercancel=()=>{el.onpointermove=null;tone([700],'sine',.08)}}}
+function setScene(k){scn=k;$('scene').style.background=SCN[k].bg;pts.clear();$('scene').innerHTML='';$('tray').innerHTML=SCN[k].s.map(s=>`<button data-s="${s}">${s}</button>`).join('');}
+function addSticker(s,x,y){const el=document.createElement('div');el.className='st';el.textContent=s;const sr=$('scene').getBoundingClientRect();el.style.left=x/sr.width*100+'%';el.style.top=y/sr.height*100+'%';$('scene').appendChild(el);return el}
+/* one finger drags a sticker; two fingers on or around it resize it */
+const pts=new Map();
+const held=el=>[...pts.values()].filter(p=>p.el===el);
+function grip(el){const g=held(el);if(!g.length)return;const r=el.getBoundingClientRect(),n=g.length;el._g={cx:r.left+r.width/2,cy:r.top+r.height/2,mx:g.reduce((a,p)=>a+p.x,0)/n,my:g.reduce((a,p)=>a+p.y,0)/n,d:n>1?Math.max(24,Math.hypot(g[0].x-g[1].x,g[0].y-g[1].y)):0,s:el._s||1}}
+function moveSticker(el){const g=held(el),b=el._g;if(!g.length||!b)return;const n=g.length,mx=g.reduce((a,p)=>a+p.x,0)/n,my=g.reduce((a,p)=>a+p.y,0)/n,sr=$('scene').getBoundingClientRect();
+ if(n>1&&b.d){el._s=Math.max(.5,Math.min(5,b.s*Math.hypot(g[0].x-g[1].x,g[0].y-g[1].y)/b.d));el.style.setProperty('--s',el._s)}
+ el.style.left=Math.max(0,Math.min(sr.width,b.cx+mx-b.mx-sr.left))/sr.width*100+'%';el.style.top=Math.max(0,Math.min(sr.height,b.cy+my-b.my-sr.top))/sr.height*100+'%'}
+function nearSticker(x,y){let best=null,bd=1e9;document.querySelectorAll('#scene .st').forEach(el=>{const r=el.getBoundingClientRect(),d=Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)-Math.max(r.width,r.height)/2;if(d<80&&d<=bd){bd=d;best=el}});return best}
+$('scene').onpointerdown=e=>{if(e.button)return;e.preventDefault();try{$('scene').setPointerCapture(e.pointerId)}catch(_){}
+ const p={x:e.clientX,y:e.clientY,el:null},on=e.target.closest('.st'),one=[...pts.values()].filter(q=>q.el&&held(q.el).length===1),free=[...pts.values()].find(q=>!q.el);
+ const inside=one.find(q=>{const r=q.el.getBoundingClientRect();return p.x>=r.left&&p.x<=r.right&&p.y>=r.top&&p.y<=r.bottom});
+ if(inside)p.el=inside.el;else if(on)p.el=held(on).length<2?on:null;else if(one.length)p.el=one[one.length-1].el;else if(free)p.el=nearSticker((p.x+free.x)/2,(p.y+free.y)/2);
+ if(p.el&&free&&!held(p.el).length)free.el=p.el;
+ pts.set(e.pointerId,p);if(p.el){$('scene').appendChild(p.el);grip(p.el)}};
+$('scene').onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;if(p.el)moveSticker(p.el)};
+$('scene').onpointerup=$('scene').onpointercancel=$('scene').onlostpointercapture=e=>{const p=pts.get(e.pointerId);if(!p)return;pts.delete(e.pointerId);if(!p.el)return;if(held(p.el).length)grip(p.el);else tone([700],'sine',.08)};
+document.addEventListener('gesturestart',e=>{if(cur==='stk')e.preventDefault()},{passive:false});
 $('tray').onpointerdown=e=>{const b=e.target.closest('[data-s]');if(!b)return;e.preventDefault();const sr=$('scene').getBoundingClientRect();const el=addSticker(b.dataset.s,sr.width*(.2+Math.random()*.6),sr.height*(.2+Math.random()*.6));tone([500,800],'sine',.1);el.animate?.([{transform:'translate(-50%,-50%) scale(.2)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:250})};
-$('sFarm').onclick=()=>setScene('farm');$('sSea').onclick=()=>setScene('sea');$('sSky').onclick=()=>setScene('sky');$('stkClr').onclick=()=>{$('scene').innerHTML=''};
+$('sFarm').onclick=()=>setScene('farm');$('sSea').onclick=()=>setScene('sea');$('sSky').onclick=()=>setScene('sky');$('stkClr').onclick=()=>{pts.clear();$('scene').innerHTML=''};
 /* 4 silly face */
 const FP={
  skin:['#ffd9b3','#f1b07a','#c98652','#8d5a34','#7ee08e','#9cc8ff','#ffb3d9'],
@@ -325,7 +342,7 @@ const mzRO=new ResizeObserver(()=>{if(cur==='mz'&&M)mzRender()});mzRO.observe($(
 
 const starts={
  bub:()=>{bubN=0;$('bubN').textContent=0;$('bubArea').innerHTML='';spawnBub();bubTimer=setInterval(spawnBub,900);say('Pop the bubbles!')},
- shp:()=>shpRound(),stk:()=>{setScene(scn);say('Tap a sticker, then drag it around!')},fac:()=>{drawFace();say('Make a silly face!')},
+ shp:()=>shpRound(),stk:()=>{setScene(scn);say('Tap a sticker, then drag it around! Pinch it to make it big or small!')},fac:()=>{drawFace();say('Make a silly face!')},
  mem:()=>memNew(),qz:()=>qzNew(),sty:()=>styForm(),mz:()=>requestAnimationFrame(mzGen),ani:()=>aniMode('game')};
 const solo=document.documentElement.dataset.solo;
 if(solo&&games[solo]){document.querySelectorAll('[data-home]').forEach(b=>b.style.visibility='hidden');go(solo)}
