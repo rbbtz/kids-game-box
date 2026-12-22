@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Updating Game Box</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ffd23f;color:#3b1f00;font:800 28px system-ui;text-align:center}</style></head><body><p id="m">Getting the newest games...</p>
+<script>(async()=>{try{
+ for(const f of ['./','index.html','pip.html','sw.js','sounds.json','sounds.bin'])await fetch(f+(f==='./'?'':''),{cache:'reload'}).catch(()=>{});
+ if(!navigator.onLine)throw 0;
+ if(window.caches)for(const k of await caches.keys())if(k.startsWith('kids-game-box-'))await caches.delete(k);
+ if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope.includes('kids-game-box')||location.hostname==='localhost')await r.unregister();
+ for(const f of ['./','index.html'])await fetch(f,{cache:'reload'});
+ location.replace('./')}catch(e){document.getElementById('m').textContent='Connect to Wi-Fi, then open this page again.'}})()</script></body></html>
