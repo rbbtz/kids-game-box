@@ -1,4 +1,4 @@
-const C='kids-game-box-v6';
+const C='kids-game-box-v7';
 const F=['./','index.html','pip.html','manifest.webmanifest','baloo600.woff2','baloo800.woff2','icon-180.png','icon-192.png','sounds.json','sounds.bin'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('kids-game-box-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
